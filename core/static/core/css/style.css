@@ -9566,23 +9566,6 @@ a.text-dark:hover, a.text-dark:focus {
   list-style-type: none;
 }
 
-.back-to-top {
-  position: fixed;
-  display: none;
-  right: 30px;
-  bottom: 30px;
-  z-index: 11;
-  animation: action 1s infinite alternate;
-}
-
-@keyframes action {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-15px);
-  }
-}
 .navbar-nav .nav-item .nav-link.active {
   color: #28a745 !important; /* Verde */
   font-weight: 600;

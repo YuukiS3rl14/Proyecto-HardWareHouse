@@ -555,8 +555,3 @@
     }
 }
 
-@media (min-width: 576px) {
-    body:has(.back-to-top) .hw-chat-root:not(.hw-chat-size--fullscreen) {
-        bottom: 4.5rem;
-    }
-}

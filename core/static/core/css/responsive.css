@@ -30,13 +30,6 @@
     text-align: center;
 }
 
-.back-to-top {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    line-height: 44px;
-}
-
 .icon-btn {
     width: 45px;
     height: 38px;
@@ -181,12 +174,11 @@
 }
 
 @media (max-width: 991.98px) {
-    .has-builder-bar {
-        padding-bottom: 72px;
-    }
-
-    .has-builder-bar .back-to-top {
-        bottom: 88px;
+    /* La barra fija del armado no debe abrir un hueco bajo el footer:
+       el relleno inferior queda dentro del pie oscuro. */
+    .has-builder-bar .hw-site-footer {
+        /* Gana a Bootstrap .pb-4 { padding-bottom: 1.5rem !important } del pie. */
+        padding-bottom: calc(1.5rem + 72px) !important;
     }
 }
 
@@ -272,11 +264,6 @@
 
     .detail-img-container {
         height: 280px !important;
-    }
-
-    .back-to-top {
-        right: 16px;
-        bottom: 16px;
     }
 
     .login-container,

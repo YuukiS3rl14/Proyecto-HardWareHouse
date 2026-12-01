@@ -25,7 +25,7 @@
     <link href="{% static 'core/css/style.css' %}" rel="stylesheet">
     <link href="{% static 'core/css/style2.css' %}" rel="stylesheet">
     <link href="{% static 'core/css/custom.css' %}?v=usuario1" rel="stylesheet">
-    <link href="{% static 'core/css/theme.css' %}?v=aviso2" rel="stylesheet">
+    <link href="{% static 'core/css/theme.css' %}?v=footer1" rel="stylesheet">
     <style>
         html.hw-aviso-pendiente, html.hw-aviso-pendiente body { overflow: hidden; }
         html.hw-aviso-pendiente::before {
@@ -46,8 +46,8 @@
             document.documentElement.classList.add('hw-aviso-pendiente');
         })();
     </script>
-    <link href="{% static 'core/css/responsive.css' %}" rel="stylesheet">
-    <link href="{% static 'core/css/chat-widget.css' %}" rel="stylesheet">
+    <link href="{% static 'core/css/responsive.css' %}?v=footer1" rel="stylesheet">
+    <link href="{% static 'core/css/chat-widget.css' %}?v=footer1" rel="stylesheet">
 
     {% block extra_head %}{% endblock %}
 </head>
@@ -306,10 +306,6 @@
     </div>
     {% endblock %}
 
-    {% block volver %}
-    <a href="#" class="btn btn-success back-to-top" id="back"><i class="fa fa-angle-double-up"></i></a>
-    {% endblock %}
-
     {% include 'core/includes/chat_widget.html' %}
     {% include 'core/includes/aviso_academico.html' %}
 
@@ -320,7 +316,7 @@
     <script src="{% static 'core/js/aviso-academico.js' %}?v=aviso1"></script>
     <!-- Librerías de la Plantilla -->
     <script src="{% static 'core/lib/owlcarousel/owl.carousel.min.js' %}"></script>
-    <script src="{% static 'core/js/main.js' %}?v=contacto1"></script>
+    <script src="{% static 'core/js/main.js' %}?v=footer1"></script>
     <script src="{% static 'core/js/ui.js' %}"></script>
     <script src="{% static 'core/js/formato-clp.js' %}?v=20261108o" defer></script>
     <script src="{% static 'core/js/chat-session.js' %}" defer></script>

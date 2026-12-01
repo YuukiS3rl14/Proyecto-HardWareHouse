@@ -21,7 +21,7 @@ class ContactoEstaticoTests(SimpleTestCase):
         self.assertNotIn('popup-msg', texto)
         self.assertNotIn('preventDefault', texto)
         self.assertNotIn('closePopup', texto)
-        self.assertIn('.back-to-top', texto)
+        self.assertNotIn('.back-to-top', texto)
         self.assertIn('.vendor-carousel', texto)
         self.assertIn('.related-carousel', texto)
         self.assertIn('addCart', texto)
@@ -42,7 +42,7 @@ class ContactoEstaticoTests(SimpleTestCase):
 
         self.assertContains(respuesta, 'method="post"')
         self.assertContains(respuesta, 'id="contactForm"')
-        self.assertContains(respuesta, 'core/js/main.js?v=contacto1')
+        self.assertContains(respuesta, 'core/js/main.js?v=footer1')
         self.assertContains(respuesta, 'core/js/contacto.js')
         self.assertContains(respuesta, 'Chile (+56)')
         self.assertContains(respuesta, 'name="telefono_nacional"')
