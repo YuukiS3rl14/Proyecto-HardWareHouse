@@ -51,7 +51,11 @@ ALLOWED_HOSTS = [
     'proyecto-hardwarehouse-production.up.railway.app',
     'hardwarehouse.cl',
     'www.hardwarehouse.cl',
+    'healthcheck.railway.app',
 ]
+
+# Health checks de Railway llegan por HTTP interno; no deben redirigirse a HTTPS.
+SECURE_REDIRECT_EXEMPT = [r'^health/(live|ready)/$']
 
 # Orígenes desde los que un formulario puede hacer POST. www no es uno de ellos:
 # el navegador llega al vértice antes de enviar el formulario.

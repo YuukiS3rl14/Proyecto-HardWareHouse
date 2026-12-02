@@ -1,4 +1,5 @@
 """Redirige el navegador al dominio canónico sin tocar el POST de PayPal."""
+import re
 from urllib.parse import urlsplit
 
 from django.conf import settings
@@ -7,19 +8,22 @@ from django.http import HttpResponsePermanentRedirect
 
 from core.sitio import HOSTS_LOCALES, alias_de_navegador
 
+_RUTA_SALUD = re.compile(r'^/health/(live|ready)/$')
+
 
 class DominioCanonicoMiddleware:
     """Lleva GET y HEAD al host de SITE_URL.
 
     PayPal entrega el IPN con POST. Una redirección convertiría ese POST
     en GET y PayPal perdería el cuerpo de la notificación.
+    Los health checks de Railway deben responder en el host de origen.
     """
 
     def __init__(self, get_response):
         self.get_response = get_response
 
     def __call__(self, request):
-        if request.method in ('GET', 'HEAD'):
+        if request.method in ('GET', 'HEAD') and not _RUTA_SALUD.match(request.path):
             destino = self.destino(request)
             if destino:
                 return HttpResponsePermanentRedirect(destino)

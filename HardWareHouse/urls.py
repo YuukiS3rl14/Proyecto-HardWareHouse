@@ -19,10 +19,14 @@ from django.urls import path, include
 from django.conf import settings 
 from django.conf.urls.static import static 
 
+from core.health import health_live, health_ready
+
 handler404 = 'core.errores.pagina_no_encontrada'
 handler500 = 'core.errores.error_interno'
 
 urlpatterns = [
+    path('health/live/', health_live, name='health_live'),
+    path('health/ready/', health_ready, name='health_ready'),
     path('admin/', admin.site.urls),
     path('', include(('core.urls', 'core'), namespace='core')),
     path('accounts/', include('django.contrib.auth.urls')),
